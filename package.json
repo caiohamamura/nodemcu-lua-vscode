@@ -1,0 +1,107 @@
+{
+  "name": "nodemcu-lua",
+  "displayName": "nodemcu.lua",
+  "description": "Development support for NodeMCU Lua framework",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nodemcu-lua.setup",
+        "title": "Setup Environment",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.firmware",
+        "title": "(Re)Compile firmware",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.clean",
+        "title": "Clean Setup",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.flash",
+        "title": "Flash",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.monitor",
+        "title": "Open monitor",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.upload",
+        "title": "Compile and upload",
+        "category": "NodeMCU-Lua"
+      },
+      {
+        "command": "nodemcu-lua.initProject",
+        "title": "Initialize Project",
+        "category": "NodeMCU-Lua"
+      }
+    ]
+  },
+  "configuration": {
+      "title": "NodeMCU Settings",
+      "properties": {
+        "nodemcu.flashSize": {
+          "type": "string",
+          "default": "4m",
+          "description": "Flash size for NodeMCU firmware",
+          "enum": ["512k", "1m", "4m", "8m"],
+          "enumDescriptions": [
+            "512KB flash size",
+            "1MB flash size (DOUT mode)",
+            "4MB flash size (default)",
+            "8MB flash size"
+          ]
+        },
+        "nodemcu.port": {
+          "type": "string",
+          "default": "",
+          "description": "Serial port for flashing (leave empty for auto-detection)"
+        },
+        "nodemcu.baudRate": {
+          "type": "number",
+          "default": 115200,
+          "description": "Baud rate for flashing"
+        }
+      }
+    },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/tar": "^6.1.13",
+    "@types/vscode": "^1.103.0",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.32.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "axios": "^1.6.0",
+    "simple-git": "^3.16.0",
+    "tar": "^6.2.0"
+  }
+}
